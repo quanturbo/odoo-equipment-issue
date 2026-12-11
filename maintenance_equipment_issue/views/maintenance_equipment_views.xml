@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="maintenance_equipment_view_form_inherit_issue" model="ir.ui.view">
+        <field name="name">maintenance.equipment.view.form.inherit.issue</field>
+        <field name="model">maintenance.equipment</field>
+        <field name="inherit_id" ref="maintenance.hr_equipment_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet" position="before">
+                <header>
+                    <button name="action_new_issue" type="object" string="New Issue"
+                        class="btn-primary" invisible="issue_status != 'in_stock'"
+                        groups="maintenance.group_equipment_manager"/>
+                    <button name="action_return_issue" type="object" string="Return"
+                        invisible="not employee_id"
+                        confirm="Return this equipment to the warehouse?"
+                        groups="maintenance.group_equipment_manager"/>
+                </header>
+            </xpath>
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_open_issues" type="object" class="oe_stat_button" icon="fa-exchange">
+                    <field name="issue_count" string="Issues" widget="statinfo"/>
+                </button>
+            </xpath>
+            <xpath expr="//field[@name='employee_id']" position="after">
+                <field name="issue_status" widget="badge"
+                    decoration-success="issue_status == 'in_stock'"
+                    decoration-warning="issue_status == 'issued'"/>
+                <field name="days_assigned" invisible="not employee_id"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="maintenance_equipment_view_tree_inherit_issue" model="ir.ui.view">
+        <field name="name">maintenance.equipment.view.list.inherit.issue</field>
+        <field name="model">maintenance.equipment</field>
+        <field name="inherit_id" ref="maintenance.hr_equipment_view_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='department_id']" position="after">
+                <field name="issue_status" widget="badge" optional="show"
+                    decoration-success="issue_status == 'in_stock'"
+                    decoration-warning="issue_status == 'issued'"/>
+                <field name="days_assigned" optional="show" invisible="not employee_id"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="maintenance_equipment_view_kanban_inherit_issue" model="ir.ui.view">
+        <field name="name">maintenance.equipment.view.kanban.inherit.issue</field>
+        <field name="model">maintenance.equipment</field>
+        <field name="inherit_id" ref="maintenance.hr_equipment_view_kanban"/>
+        <field name="arch" type="xml">
+            <xpath expr="//footer//field[@name='activity_ids']" position="before">
+                <span t-if="record.employee_id.raw_value" class="text-muted small me-2">
+                    <field name="days_assigned"/> days
+                </span>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

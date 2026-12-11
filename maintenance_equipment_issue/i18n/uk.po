@@ -1,0 +1,774 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* maintenance_equipment_issue
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0-20260515\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-11 13:28+0000\n"
+"PO-Revision-Date: 2026-12-11 13:28+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: uk\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=4; plural=(n % 1 == 0 && n % 10 == 1 && n % 100 != 11 ? 0 : n % 1 == 0 && n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? 1 : n % 1 == 0 && (n % 10 ==0 || (n % 10 >=5 && n % 10 <=9) || (n % 100 >=11 && n % 100 <=14 )) ? 2: 3);\n"
+
+#. module: maintenance_equipment_issue
+#. odoo-python
+#: code:addons/maintenance_equipment_issue/models/maintenance_equipment_issue.py:0
+msgid ""
+"%(equipment)s is already issued to %(employee)s from %(start)s to %(end)s."
+msgstr ""
+"Основний засіб %(equipment)s у період з %(start)s по %(end)s уже був виданий"
+" співробітнику %(employee)s."
+
+#. module: maintenance_equipment_issue
+#. odoo-python
+#: code:addons/maintenance_equipment_issue/models/maintenance_equipment_issue.py:0
+msgid "%(equipment)s is already issued to %(employee)s from %(start)s."
+msgstr ""
+"Основний засіб %(equipment)s уже видано співробітнику %(employee)s з "
+"%(start)s."
+
+#. module: maintenance_equipment_issue
+#. odoo-python
+#: code:addons/maintenance_equipment_issue/models/maintenance_equipment.py:0
+msgid "%s has no issued record to return."
+msgstr ""
+"Для основного засобу %s немає чинного запису про видачу, тому його неможливо"
+" повернути."
+
+#. module: maintenance_equipment_issue
+#. odoo-python
+#: code:addons/maintenance_equipment_issue/models/maintenance_equipment.py:0
+msgid "%s is already issued. Return it before issuing it again."
+msgstr ""
+"Основний засіб %s уже видано. Перш ніж видати його повторно, оформіть "
+"повернення."
+
+#. module: maintenance_equipment_issue
+#: model:ir.actions.report,print_report_name:maintenance_equipment_issue.action_report_equipment_issue_act
+msgid "'Asset Issue Act - %s' % object.name"
+msgstr "'Акт видачі ОЗ - %s' % object.name"
+
+#. module: maintenance_equipment_issue
+#: model_terms:ir.ui.view,arch_db:maintenance_equipment_issue.maintenance_equipment_issue_view_kanban
+msgid ""
+"<i class=\"fa fa-calendar me-1\" title=\"Issue Date\"/>\n"
+"                            <span>Issued: </span>"
+msgstr ""
+"<i class=\"fa fa-calendar me-1\" title=\"Дата видачі\"/>\n"
+"                            <span>Видача: </span>"
+
+#. module: maintenance_equipment_issue
+#: model_terms:ir.ui.view,arch_db:maintenance_equipment_issue.maintenance_equipment_issue_view_kanban
+msgid "<i class=\"fa fa-tag me-1\" title=\"Category\"/>"
+msgstr "<i class=\"fa fa-tag me-1\" title=\"Категорія\"/>"
+
+#. module: maintenance_equipment_issue
+#: model_terms:ir.ui.view,arch_db:maintenance_equipment_issue.maintenance_equipment_issue_view_kanban
+msgid ""
+"<i class=\"fa fa-undo me-1\" title=\"Return Date\"/>\n"
+"                            <span>Returned: </span>"
+msgstr ""
+"<i class=\"fa fa-undo me-1\" title=\"Дата повернення\"/>\n"
+"                            <span>Повернуто: </span>"
+
+#. module: maintenance_equipment_issue
+#: model_terms:ir.ui.view,arch_db:maintenance_equipment_issue.report_equipment_issue_act_document
+msgid "<small>Date</small>"
+msgstr "<small>Дата</small>"
+
+#. module: maintenance_equipment_issue
+#: model_terms:ir.ui.view,arch_db:maintenance_equipment_issue.report_equipment_issue_act_document
+msgid "<small>Signature</small>"
+msgstr "<small>Підпис</small>"
+
+#. module: maintenance_equipment_issue
+#: model_terms:ir.ui.view,arch_db:maintenance_equipment_issue.report_equipment_issue_act_document
+msgid ""
+"<span class=\"text-uppercase\">Asset Issue Act</span>\n"
+"                        <span>No.</span>"
+msgstr ""
+"<span class=\"text-uppercase\">Акт видачі ОЗ</span>\n"
+"                        <span>№</span>"
+
+#. module: maintenance_equipment_issue
+#: model_terms:ir.ui.view,arch_db:maintenance_equipment_issue.report_equipment_issue_act_document
+msgid "<span>dated</span>"
+msgstr "<span>від</span>"
+
+#. module: maintenance_equipment_issue
+#: model_terms:ir.ui.view,arch_db:maintenance_equipment_issue.report_equipment_issue_act_document
+msgid "<strong>Department:</strong>"
+msgstr "<strong>Відділ:</strong>"
+
+#. module: maintenance_equipment_issue
+#: model_terms:ir.ui.view,arch_db:maintenance_equipment_issue.report_equipment_issue_act_document
+msgid "<strong>Handed over by:</strong>"
+msgstr "<strong>Передав:</strong>"
+
+#. module: maintenance_equipment_issue
+#: model_terms:ir.ui.view,arch_db:maintenance_equipment_issue.report_equipment_issue_act_document
+msgid "<strong>Handed over by</strong>"
+msgstr "<strong>Передав</strong>"
+
+#. module: maintenance_equipment_issue
+#: model_terms:ir.ui.view,arch_db:maintenance_equipment_issue.report_equipment_issue_act_document
+msgid "<strong>Job Position:</strong>"
+msgstr "<strong>Посада:</strong>"
+
+#. module: maintenance_equipment_issue
+#: model_terms:ir.ui.view,arch_db:maintenance_equipment_issue.report_equipment_issue_act_document
+msgid "<strong>Notes:</strong>"
+msgstr "<strong>Примітки:</strong>"
+
+#. module: maintenance_equipment_issue
+#: model_terms:ir.ui.view,arch_db:maintenance_equipment_issue.report_equipment_issue_act_document
+msgid "<strong>Received by:</strong>"
+msgstr "<strong>Прийняв:</strong>"
+
+#. module: maintenance_equipment_issue
+#: model_terms:ir.ui.view,arch_db:maintenance_equipment_issue.report_equipment_issue_act_document
+msgid "<strong>Received by</strong>"
+msgstr "<strong>Прийняв</strong>"
+
+#. module: maintenance_equipment_issue
+#: model_terms:ir.ui.view,arch_db:maintenance_equipment_issue.report_equipment_issue_act_document
+msgid "<strong>Returned on</strong>"
+msgstr "<strong>Дата повернення:</strong>"
+
+#. module: maintenance_equipment_issue
+#: model_terms:ir.ui.view,arch_db:maintenance_equipment_issue.report_equipment_issue_act_document
+msgid "<strong>Terms of use</strong>"
+msgstr "<strong>Умови користування</strong>"
+
+#. module: maintenance_equipment_issue
+#. odoo-python
+#: code:addons/maintenance_equipment_issue/models/maintenance_equipment_issue.py:0
+msgid "A new issue starts as a draft. Use the Issue button to issue it."
+msgstr ""
+"Нова видача створюється як чернетка. Щоб видати основний засіб, натисніть "
+"кнопку «Видано»."
+
+#. module: maintenance_equipment_issue
+#. odoo-python
+#: code:addons/maintenance_equipment_issue/models/maintenance_equipment_issue.py:0
+msgid "A returned issue is history: only its notes can be changed."
+msgstr ""
+"Повернута видача належить до історії: у ній можна змінювати лише примітки."
+
+#. module: maintenance_equipment_issue
+#: model:ir.model.constraint,message:maintenance_equipment_issue.constraint_maintenance_equipment_issue_returned_has_return_date
+msgid "A returned issue needs a return date."
+msgstr "Для повернутої видачі необхідно вказати дату повернення."
+
+#. module: maintenance_equipment_issue
+#: model:ir.model.fields,field_description:maintenance_equipment_issue.field_maintenance_equipment_issue__message_needaction
+msgid "Action Needed"
+msgstr "Потрібна дія"
+
+#. module: maintenance_equipment_issue
+#: model:ir.model.fields,field_description:maintenance_equipment_issue.field_maintenance_equipment_issue__activity_ids
+msgid "Activities"
+msgstr "Дії"
+
+#. module: maintenance_equipment_issue
+#: model:ir.model.fields,field_description:maintenance_equipment_issue.field_maintenance_equipment_issue__activity_exception_decoration
+msgid "Activity Exception Decoration"
+msgstr "Оформлення винятку дії"
+
+#. module: maintenance_equipment_issue
+#: model:ir.model.fields,field_description:maintenance_equipment_issue.field_maintenance_equipment_issue__activity_state
+msgid "Activity State"
+msgstr "Стан дії"
+
+#. module: maintenance_equipment_issue
+#: model:ir.model.fields,field_description:maintenance_equipment_issue.field_maintenance_equipment_issue__activity_type_icon
+msgid "Activity Type Icon"
+msgstr "Іконка типу дії"
+
+#. module: maintenance_equipment_issue
+#: model:ir.actions.report,name:maintenance_equipment_issue.action_report_equipment_issue_act
+msgid "Asset Issue Act"
+msgstr "Акт видачі ОЗ"
+
+#. module: maintenance_equipment_issue
+#: model:ir.model.fields,field_description:maintenance_equipment_issue.field_maintenance_equipment_issue__message_attachment_count
+msgid "Attachment Count"
+msgstr "Кількість вкладень"
+
+#. module: maintenance_equipment_issue
+#: model:ir.model.fields,field_description:maintenance_equipment_issue.field_maintenance_equipment_issue__category_id
+#: model_terms:ir.ui.view,arch_db:maintenance_equipment_issue.maintenance_equipment_issue_view_search
+#: model_terms:ir.ui.view,arch_db:maintenance_equipment_issue.report_equipment_issue_act_document
+msgid "Category"
+msgstr "Категорія"
+
+#. module: maintenance_equipment_issue
+#: model_terms:ir.ui.view,arch_db:maintenance_equipment_issue.report_equipment_issue_act_document
+msgid "Charger included."
+msgstr "Зарядний пристрій у комплекті."
+
+#. module: maintenance_equipment_issue
+#: model:ir.model.fields,field_description:maintenance_equipment_issue.field_maintenance_equipment_issue__company_id
+msgid "Company"
+msgstr "Компанія"
+
+#. module: maintenance_equipment_issue
+#: model_terms:ir.ui.view,arch_db:maintenance_equipment_issue.maintenance_equipment_issue_view_form
+msgid "Condition, accessories, remarks..."
+msgstr "Стан, комплектність, зауваження..."
+
+#. module: maintenance_equipment_issue
+#: model:ir.ui.menu,name:maintenance_equipment_issue.menu_fixed_assets_configuration
+msgid "Configuration"
+msgstr "Налаштування"
+
+#. module: maintenance_equipment_issue
+#: model_terms:ir.ui.view,arch_db:maintenance_equipment_issue.report_equipment_issue_act_document
+msgid "Cost"
+msgstr "Вартість"
+
+#. module: maintenance_equipment_issue
+#: model:ir.model.fields,field_description:maintenance_equipment_issue.field_maintenance_equipment_issue__create_uid
+msgid "Created by"
+msgstr "Створив"
+
+#. module: maintenance_equipment_issue
+#: model:ir.model.fields,field_description:maintenance_equipment_issue.field_maintenance_equipment_issue__create_date
+msgid "Created on"
+msgstr "Створено"
+
+#. module: maintenance_equipment_issue
+#: model:ir.model.fields,field_description:maintenance_equipment_issue.field_maintenance_equipment__days_assigned
+#: model:ir.model.fields,field_description:maintenance_equipment_issue.field_maintenance_equipment_issue__days_issued
+msgid "Days Since Issue"
+msgstr "Днів з дати видачі"
+
+#. module: maintenance_equipment_issue
+#: model:ir.model.fields,field_description:maintenance_equipment_issue.field_maintenance_equipment_issue__department_id
+#: model_terms:ir.ui.view,arch_db:maintenance_equipment_issue.maintenance_equipment_issue_view_search
+msgid "Department"
+msgstr "Відділ"
+
+#. module: maintenance_equipment_issue
+#: model:ir.model.fields,field_description:maintenance_equipment_issue.field_maintenance_equipment__display_name
+#: model:ir.model.fields,field_description:maintenance_equipment_issue.field_maintenance_equipment_issue__display_name
+msgid "Display Name"
+msgstr "Назва для відображення"
+
+#. module: maintenance_equipment_issue
+#: model:ir.model.fields.selection,name:maintenance_equipment_issue.selection__maintenance_equipment_issue__state__draft
+#: model_terms:ir.ui.view,arch_db:maintenance_equipment_issue.maintenance_equipment_issue_view_search
+msgid "Draft"
+msgstr "Чернетка"
+
+#. module: maintenance_equipment_issue
+#: model_terms:ir.actions.act_window,help:maintenance_equipment_issue.action_maintenance_equipment_issue
+msgid ""
+"Each issue records who holds the equipment and since when.\n"
+"                Use \"Issue\" to hand it over and \"Return\" to take it back to the warehouse;\n"
+"                the history keeps every past holder."
+msgstr ""
+"Кожна видача фіксує, за ким закріплено основний засіб і з якої дати.\n"
+"                Натисніть «Видано», щоб передати його співробітнику, або «Повернути», щоб повернути його на склад;\n"
+"                в історії зберігаються всі, за ким він був закріплений раніше."
+
+#. module: maintenance_equipment_issue
+#: model:ir.model.fields,field_description:maintenance_equipment_issue.field_maintenance_equipment_issue__employee_id
+#: model_terms:ir.ui.view,arch_db:maintenance_equipment_issue.maintenance_equipment_issue_view_search
+msgid "Employee"
+msgstr "Співробітник"
+
+#. module: maintenance_equipment_issue
+#: model_terms:ir.ui.view,arch_db:maintenance_equipment_issue.report_equipment_issue_act_document
+msgid "Engineer"
+msgstr "Інженер"
+
+#. module: maintenance_equipment_issue
+#: model:ir.model.fields,field_description:maintenance_equipment_issue.field_maintenance_equipment_issue__equipment_id
+#: model:ir.ui.menu,name:maintenance_equipment_issue.menu_fixed_assets_equipment
+#: model_terms:ir.ui.view,arch_db:maintenance_equipment_issue.maintenance_equipment_issue_view_search
+msgid "Equipment"
+msgstr "Обладнання"
+
+#. module: maintenance_equipment_issue
+#: model:ir.ui.menu,name:maintenance_equipment_issue.menu_fixed_assets_equipment_category
+msgid "Equipment Categories"
+msgstr "Категорії обладнання"
+
+#. module: maintenance_equipment_issue
+#: model:ir.model,name:maintenance_equipment_issue.model_maintenance_equipment_issue
+#: model_terms:ir.ui.view,arch_db:maintenance_equipment_issue.maintenance_equipment_issue_view_form
+msgid "Equipment Issue"
+msgstr "Видача основного засобу"
+
+#. module: maintenance_equipment_issue
+#: model:ir.ui.menu,name:maintenance_equipment_issue.menu_fixed_assets_root
+msgid "Fixed Assets"
+msgstr "Основні засоби"
+
+#. module: maintenance_equipment_issue
+#: model:ir.model.fields,field_description:maintenance_equipment_issue.field_maintenance_equipment_issue__message_follower_ids
+msgid "Followers"
+msgstr "Підписники"
+
+#. module: maintenance_equipment_issue
+#: model:ir.model.fields,field_description:maintenance_equipment_issue.field_maintenance_equipment_issue__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "Підписники (партнери)"
+
+#. module: maintenance_equipment_issue
+#: model:ir.model.fields,help:maintenance_equipment_issue.field_maintenance_equipment_issue__activity_type_icon
+msgid "Font awesome icon e.g. fa-tasks"
+msgstr "Іконка Font Awesome, напр. fa-tasks"
+
+#. module: maintenance_equipment_issue
+#: model:ir.model.fields,field_description:maintenance_equipment_issue.field_maintenance_equipment_issue__has_message
+msgid "Has Message"
+msgstr "Є повідомлення"
+
+#. module: maintenance_equipment_issue
+#: model:ir.model.fields,field_description:maintenance_equipment_issue.field_maintenance_equipment__id
+#: model:ir.model.fields,field_description:maintenance_equipment_issue.field_maintenance_equipment_issue__id
+msgid "ID"
+msgstr "ID"
+
+#. module: maintenance_equipment_issue
+#: model_terms:ir.ui.view,arch_db:maintenance_equipment_issue.report_equipment_issue_act_document
+msgid "ISS/2026/00001"
+msgstr "ISS/2026/00001"
+
+#. module: maintenance_equipment_issue
+#: model:ir.model.fields,field_description:maintenance_equipment_issue.field_maintenance_equipment_issue__activity_exception_icon
+msgid "Icon"
+msgstr "Іконка"
+
+#. module: maintenance_equipment_issue
+#: model:ir.model.fields,help:maintenance_equipment_issue.field_maintenance_equipment_issue__activity_exception_icon
+msgid "Icon to indicate an exception activity."
+msgstr "Іконка, що позначає дію-виняток."
+
+#. module: maintenance_equipment_issue
+#: model:ir.model.fields,help:maintenance_equipment_issue.field_maintenance_equipment_issue__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr "Якщо позначено, нові повідомлення потребують вашої уваги."
+
+#. module: maintenance_equipment_issue
+#: model:ir.model.fields,help:maintenance_equipment_issue.field_maintenance_equipment_issue__message_has_error
+#: model:ir.model.fields,help:maintenance_equipment_issue.field_maintenance_equipment_issue__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr "Якщо позначено, деякі повідомлення мають помилку доставки."
+
+#. module: maintenance_equipment_issue
+#: model:ir.model.fields.selection,name:maintenance_equipment_issue.selection__maintenance_equipment__issue_status__in_stock
+msgid "In Stock"
+msgstr "На складі"
+
+#. module: maintenance_equipment_issue
+#: model:ir.model.fields,field_description:maintenance_equipment_issue.field_maintenance_equipment_issue__message_is_follower
+msgid "Is Follower"
+msgstr "Стежить"
+
+#. module: maintenance_equipment_issue
+#: model_terms:ir.ui.view,arch_db:maintenance_equipment_issue.maintenance_equipment_issue_view_form
+msgid "Issue"
+msgstr "Видано"
+
+#. module: maintenance_equipment_issue
+#: model:ir.model.fields,field_description:maintenance_equipment_issue.field_maintenance_equipment_issue__issue_date
+#: model_terms:ir.ui.view,arch_db:maintenance_equipment_issue.maintenance_equipment_issue_view_search
+msgid "Issue Date"
+msgstr "Дата видачі"
+
+#. module: maintenance_equipment_issue
+#. odoo-python
+#: code:addons/maintenance_equipment_issue/models/maintenance_equipment.py:0
+msgid "Issue Equipment"
+msgstr "Видача основного засобу"
+
+#. module: maintenance_equipment_issue
+#: model:ir.actions.act_window,name:maintenance_equipment_issue.action_maintenance_equipment_issue
+#: model:ir.ui.menu,name:maintenance_equipment_issue.menu_equipment_issue
+#: model_terms:ir.ui.view,arch_db:maintenance_equipment_issue.maintenance_equipment_issue_view_list
+#: model_terms:ir.ui.view,arch_db:maintenance_equipment_issue.maintenance_equipment_issue_view_search
+msgid "Issue History"
+msgstr "Історія видачі"
+
+#. module: maintenance_equipment_issue
+#: model:ir.model.fields,field_description:maintenance_equipment_issue.field_maintenance_equipment__issue_status
+msgid "Issue Status"
+msgstr "Стан видачі"
+
+#. module: maintenance_equipment_issue
+#: model_terms:ir.actions.act_window,help:maintenance_equipment_issue.action_maintenance_equipment_issue
+msgid "Issue a piece of equipment to an employee"
+msgstr "Видайте основний засіб співробітнику"
+
+#. module: maintenance_equipment_issue
+#: model:ir.model.fields.selection,name:maintenance_equipment_issue.selection__maintenance_equipment__issue_status__issued
+#: model:ir.model.fields.selection,name:maintenance_equipment_issue.selection__maintenance_equipment_issue__state__issued
+#: model_terms:ir.ui.view,arch_db:maintenance_equipment_issue.maintenance_equipment_issue_view_search
+msgid "Issued"
+msgstr "Видано"
+
+#. module: maintenance_equipment_issue
+#: model:ir.model.fields,field_description:maintenance_equipment_issue.field_maintenance_equipment_issue__issued_by_id
+msgid "Issued By"
+msgstr "Видав"
+
+#. module: maintenance_equipment_issue
+#: model_terms:ir.ui.view,arch_db:maintenance_equipment_issue.maintenance_equipment_issue_view_search
+msgid "Issued over 30 days"
+msgstr "Видано понад 30 днів тому"
+
+#. module: maintenance_equipment_issue
+#. odoo-python
+#: code:addons/maintenance_equipment_issue/models/maintenance_equipment.py:0
+#: model:ir.model.fields,field_description:maintenance_equipment_issue.field_maintenance_equipment__issue_ids
+#: model_terms:ir.ui.view,arch_db:maintenance_equipment_issue.maintenance_equipment_view_form_inherit_issue
+msgid "Issues"
+msgstr "Видачі"
+
+#. module: maintenance_equipment_issue
+#: model:ir.model.fields,field_description:maintenance_equipment_issue.field_maintenance_equipment__issue_count
+msgid "Issues Count"
+msgstr "Кількість видач"
+
+#. module: maintenance_equipment_issue
+#: model_terms:ir.ui.view,arch_db:maintenance_equipment_issue.report_equipment_issue_act_document
+msgid "Laptop"
+msgstr "Ноутбук"
+
+#. module: maintenance_equipment_issue
+#: model_terms:ir.ui.view,arch_db:maintenance_equipment_issue.report_equipment_issue_act_document
+msgid "Laptops"
+msgstr "Ноутбуки"
+
+#. module: maintenance_equipment_issue
+#: model:ir.model.fields,field_description:maintenance_equipment_issue.field_maintenance_equipment_issue__write_uid
+msgid "Last Updated by"
+msgstr "Востаннє оновив"
+
+#. module: maintenance_equipment_issue
+#: model:ir.model.fields,field_description:maintenance_equipment_issue.field_maintenance_equipment_issue__write_date
+msgid "Last Updated on"
+msgstr "Останнє оновлення"
+
+#. module: maintenance_equipment_issue
+#: model_terms:ir.ui.view,arch_db:maintenance_equipment_issue.report_equipment_issue_act_document
+msgid "Made in two copies, one for each party."
+msgstr "Складено у двох примірниках, по одному для кожної зі сторін."
+
+#. module: maintenance_equipment_issue
+#: model:ir.model,name:maintenance_equipment_issue.model_maintenance_equipment
+msgid "Maintenance Equipment"
+msgstr "Обладнання"
+
+#. module: maintenance_equipment_issue
+#: model_terms:ir.ui.view,arch_db:maintenance_equipment_issue.report_equipment_issue_act_document
+msgid "Marc Demo"
+msgstr "Marc Demo"
+
+#. module: maintenance_equipment_issue
+#: model:ir.model.fields,field_description:maintenance_equipment_issue.field_maintenance_equipment_issue__message_has_error
+msgid "Message Delivery error"
+msgstr "Помилка доставлення повідомлення"
+
+#. module: maintenance_equipment_issue
+#: model:ir.model.fields,field_description:maintenance_equipment_issue.field_maintenance_equipment_issue__message_ids
+msgid "Messages"
+msgstr "Повідомлення"
+
+#. module: maintenance_equipment_issue
+#: model_terms:ir.ui.view,arch_db:maintenance_equipment_issue.report_equipment_issue_act_document
+msgid "Mitchell Admin"
+msgstr "Mitchell Admin"
+
+#. module: maintenance_equipment_issue
+#: model:ir.model.fields,field_description:maintenance_equipment_issue.field_maintenance_equipment_issue__equipment_model
+#: model_terms:ir.ui.view,arch_db:maintenance_equipment_issue.maintenance_equipment_issue_view_search
+#: model_terms:ir.ui.view,arch_db:maintenance_equipment_issue.report_equipment_issue_act_document
+msgid "Model"
+msgstr "Модель"
+
+#. module: maintenance_equipment_issue
+#: model:ir.model.fields,field_description:maintenance_equipment_issue.field_maintenance_equipment_issue__my_activity_date_deadline
+msgid "My Activity Deadline"
+msgstr "Кінцевий термін моєї дії"
+
+#. module: maintenance_equipment_issue
+#: model_terms:ir.ui.view,arch_db:maintenance_equipment_issue.maintenance_equipment_issue_view_search
+msgid "My Issues"
+msgstr "Мої видачі"
+
+#. module: maintenance_equipment_issue
+#: model_terms:ir.ui.view,arch_db:maintenance_equipment_issue.report_equipment_issue_act_document
+msgid "Name"
+msgstr "Найменування"
+
+#. module: maintenance_equipment_issue
+#: model_terms:ir.ui.view,arch_db:maintenance_equipment_issue.maintenance_equipment_view_form_inherit_issue
+msgid "New Issue"
+msgstr "Видати"
+
+#. module: maintenance_equipment_issue
+#: model:ir.model.fields,field_description:maintenance_equipment_issue.field_maintenance_equipment_issue__activity_date_deadline
+msgid "Next Activity Deadline"
+msgstr "Кінцевий термін наступної дії"
+
+#. module: maintenance_equipment_issue
+#: model:ir.model.fields,field_description:maintenance_equipment_issue.field_maintenance_equipment_issue__activity_summary
+msgid "Next Activity Summary"
+msgstr "Підсумок наступної дії"
+
+#. module: maintenance_equipment_issue
+#: model:ir.model.fields,field_description:maintenance_equipment_issue.field_maintenance_equipment_issue__activity_type_id
+msgid "Next Activity Type"
+msgstr "Тип наступної дії"
+
+#. module: maintenance_equipment_issue
+#: model_terms:ir.ui.view,arch_db:maintenance_equipment_issue.report_equipment_issue_act_document
+msgid "No."
+msgstr "№"
+
+#. module: maintenance_equipment_issue
+#: model:ir.model.fields,field_description:maintenance_equipment_issue.field_maintenance_equipment_issue__note
+msgid "Notes"
+msgstr "Примітки"
+
+#. module: maintenance_equipment_issue
+#: model:ir.model.fields,field_description:maintenance_equipment_issue.field_maintenance_equipment_issue__message_needaction_counter
+msgid "Number of Actions"
+msgstr "Кількість дій"
+
+#. module: maintenance_equipment_issue
+#: model:ir.model.fields,field_description:maintenance_equipment_issue.field_maintenance_equipment_issue__message_has_error_counter
+msgid "Number of errors"
+msgstr "Кількість помилок"
+
+#. module: maintenance_equipment_issue
+#: model:ir.model.fields,help:maintenance_equipment_issue.field_maintenance_equipment_issue__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr "Кількість повідомлень, які потребують дії"
+
+#. module: maintenance_equipment_issue
+#: model:ir.model.fields,help:maintenance_equipment_issue.field_maintenance_equipment_issue__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr "Кількість повідомлень з помилкою доставки"
+
+#. module: maintenance_equipment_issue
+#. odoo-python
+#: code:addons/maintenance_equipment_issue/models/maintenance_equipment_issue.py:0
+msgid "Only a draft can be issued."
+msgstr "Видати можна лише чернетку."
+
+#. module: maintenance_equipment_issue
+#. odoo-python
+#: code:addons/maintenance_equipment_issue/models/maintenance_equipment_issue.py:0
+msgid "Only draft issues can be deleted."
+msgstr "Видалити можна лише видачі у статусі «Чернетка»."
+
+#. module: maintenance_equipment_issue
+#. odoo-python
+#: code:addons/maintenance_equipment_issue/models/maintenance_equipment_issue.py:0
+msgid "Only issued equipment can be returned."
+msgstr "Повернути можна лише виданий основний засіб."
+
+#. module: maintenance_equipment_issue
+#: model_terms:ir.ui.view,arch_db:maintenance_equipment_issue.maintenance_equipment_issue_view_form
+msgid "Print Act"
+msgstr "Друкувати акт"
+
+#. module: maintenance_equipment_issue
+#: model_terms:ir.ui.view,arch_db:maintenance_equipment_issue.report_equipment_issue_act_document
+msgid "Quantity"
+msgstr "Кількість"
+
+#. module: maintenance_equipment_issue
+#: model:ir.model.fields,field_description:maintenance_equipment_issue.field_maintenance_equipment_issue__name
+msgid "Reference"
+msgstr "Номер"
+
+#. module: maintenance_equipment_issue
+#: model_terms:ir.ui.view,arch_db:maintenance_equipment_issue.report_equipment_issue_act_document
+msgid "Research"
+msgstr "Дослідження"
+
+#. module: maintenance_equipment_issue
+#: model:ir.model.fields,field_description:maintenance_equipment_issue.field_maintenance_equipment_issue__activity_user_id
+msgid "Responsible User"
+msgstr "Відповідальний користувач"
+
+#. module: maintenance_equipment_issue
+#: model_terms:ir.ui.view,arch_db:maintenance_equipment_issue.maintenance_equipment_issue_view_form
+#: model_terms:ir.ui.view,arch_db:maintenance_equipment_issue.maintenance_equipment_view_form_inherit_issue
+msgid "Return"
+msgstr "Повернути"
+
+#. module: maintenance_equipment_issue
+#: model:ir.model.fields,field_description:maintenance_equipment_issue.field_maintenance_equipment_issue__return_date
+msgid "Return Date"
+msgstr "Дата повернення"
+
+#. module: maintenance_equipment_issue
+#: model_terms:ir.ui.view,arch_db:maintenance_equipment_issue.maintenance_equipment_issue_view_form
+#: model_terms:ir.ui.view,arch_db:maintenance_equipment_issue.maintenance_equipment_view_form_inherit_issue
+msgid "Return this equipment to the warehouse?"
+msgstr "Повернути цей основний засіб на склад?"
+
+#. module: maintenance_equipment_issue
+#: model:ir.model.fields.selection,name:maintenance_equipment_issue.selection__maintenance_equipment_issue__state__returned
+#: model_terms:ir.ui.view,arch_db:maintenance_equipment_issue.maintenance_equipment_issue_view_search
+msgid "Returned"
+msgstr "Повернуто"
+
+#. module: maintenance_equipment_issue
+#: model:ir.model.fields,field_description:maintenance_equipment_issue.field_maintenance_equipment_issue__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr "Помилка доставки SMS"
+
+#. module: maintenance_equipment_issue
+#: model_terms:ir.ui.view,arch_db:maintenance_equipment_issue.report_equipment_issue_act_document
+msgid "SN-001"
+msgstr "SN-001"
+
+#. module: maintenance_equipment_issue
+#: model:ir.model.fields,field_description:maintenance_equipment_issue.field_maintenance_equipment_issue__equipment_serial_no
+#: model_terms:ir.ui.view,arch_db:maintenance_equipment_issue.report_equipment_issue_act_document
+msgid "Serial Number"
+msgstr "Серійний номер"
+
+#. module: maintenance_equipment_issue
+#: model:ir.model.fields,field_description:maintenance_equipment_issue.field_maintenance_equipment_issue__state
+#: model_terms:ir.ui.view,arch_db:maintenance_equipment_issue.maintenance_equipment_issue_view_search
+msgid "Status"
+msgstr "Статус"
+
+#. module: maintenance_equipment_issue
+#: model:ir.model.fields,help:maintenance_equipment_issue.field_maintenance_equipment_issue__activity_state
+msgid ""
+"Status based on activities\n"
+"Overdue: Due date is already passed\n"
+"Today: Activity date is today\n"
+"Planned: Future activities."
+msgstr ""
+"Статус на основі дій\n"
+"Прострочено: термін виконання вже минув\n"
+"Сьогодні: дата дії — сьогодні\n"
+"Заплановано: майбутні дії."
+
+#. module: maintenance_equipment_issue
+#: model_terms:ir.ui.view,arch_db:maintenance_equipment_issue.report_equipment_issue_act_document
+msgid ""
+"The company hands over the asset listed below to the employee named in this "
+"act for use in their work."
+msgstr ""
+"Підприємство передає співробітнику, зазначеному в цьому акті, наведений "
+"нижче основний засіб для використання в роботі."
+
+#. module: maintenance_equipment_issue
+#: model_terms:ir.ui.view,arch_db:maintenance_equipment_issue.report_equipment_issue_act_document
+msgid "The employee accepts the asset in working condition and complete."
+msgstr ""
+"Співробітник приймає основний засіб у справному стані та в повній "
+"комплектності."
+
+#. module: maintenance_equipment_issue
+#: model_terms:ir.ui.view,arch_db:maintenance_equipment_issue.report_equipment_issue_act_document
+msgid "The employee keeps the asset safe and handles it with care."
+msgstr ""
+"Співробітник забезпечує збереження основного засобу та дбайливо з ним "
+"поводиться."
+
+#. module: maintenance_equipment_issue
+#: model_terms:ir.ui.view,arch_db:maintenance_equipment_issue.report_equipment_issue_act_document
+msgid "The employee reports any damage or loss of the asset without delay."
+msgstr ""
+"Співробітник невідкладно повідомляє про будь-яке пошкодження або втрату "
+"основного засобу."
+
+#. module: maintenance_equipment_issue
+#: model_terms:ir.ui.view,arch_db:maintenance_equipment_issue.report_equipment_issue_act_document
+msgid "The employee returns the asset on request or when the employment ends."
+msgstr ""
+"Співробітник повертає основний засіб на вимогу або в разі припинення "
+"трудових відносин."
+
+#. module: maintenance_equipment_issue
+#: model_terms:ir.ui.view,arch_db:maintenance_equipment_issue.report_equipment_issue_act_document
+msgid "The employee uses the asset only for work."
+msgstr ""
+"Співробітник використовує основний засіб виключно для виконання службових "
+"обов’язків."
+
+#. module: maintenance_equipment_issue
+#. odoo-python
+#: code:addons/maintenance_equipment_issue/models/maintenance_equipment_issue.py:0
+msgid "The issue date cannot be in the future."
+msgstr "Дата видачі не може бути пізнішою за сьогоднішню."
+
+#. module: maintenance_equipment_issue
+#. odoo-python
+#: code:addons/maintenance_equipment_issue/models/maintenance_equipment_issue.py:0
+msgid ""
+"The reference, equipment, employee, department, issue date and issuer of an "
+"issued record cannot be changed. Return the equipment and issue it again."
+msgstr ""
+"У виданому записі не можна змінити номер, основний засіб, співробітника, "
+"відділ, дату видачі та особу, яка видала. Поверніть основний засіб і "
+"оформіть видачу повторно."
+
+#. module: maintenance_equipment_issue
+#: model:ir.model.constraint,message:maintenance_equipment_issue.constraint_maintenance_equipment_issue_return_after_issue
+msgid "The return date cannot be earlier than the issue date."
+msgstr "Дата повернення не може бути ранішою за дату видачі."
+
+#. module: maintenance_equipment_issue
+#. odoo-python
+#: code:addons/maintenance_equipment_issue/models/maintenance_equipment_issue.py:0
+msgid "The return date cannot be in the future."
+msgstr "Дата повернення не може бути пізнішою за сьогоднішню."
+
+#. module: maintenance_equipment_issue
+#. odoo-python
+#: code:addons/maintenance_equipment_issue/models/maintenance_equipment_issue.py:0
+msgid "The status changes only through the Issue and Return buttons."
+msgstr "Статус змінюється лише за допомогою кнопок «Видано» та «Повернути»."
+
+#. module: maintenance_equipment_issue
+#: model:ir.model.constraint,message:maintenance_equipment_issue.constraint_maintenance_equipment_issue_equipment_open_issue_uniq
+msgid "This equipment is already issued. Return it before issuing it again."
+msgstr ""
+"Цей основний засіб уже видано. Перш ніж видати його повторно, оформіть "
+"повернення."
+
+#. module: maintenance_equipment_issue
+#: model:ir.model.fields,help:maintenance_equipment_issue.field_maintenance_equipment_issue__activity_exception_decoration
+msgid "Type of the exception activity on record."
+msgstr "Тип дії-винятку в записі."
+
+#. module: maintenance_equipment_issue
+#: model:ir.model.fields,field_description:maintenance_equipment_issue.field_maintenance_equipment_issue__website_message_ids
+msgid "Website Messages"
+msgstr "Повідомлення з вебсайту"
+
+#. module: maintenance_equipment_issue
+#: model:ir.model.fields,help:maintenance_equipment_issue.field_maintenance_equipment_issue__website_message_ids
+msgid "Website communication history"
+msgstr "Історія спілкування на вебсайті"
+
+#. module: maintenance_equipment_issue
+#: model_terms:ir.ui.view,arch_db:maintenance_equipment_issue.report_equipment_issue_act_document
+msgid "X1"
+msgstr "X1"
+
+#. module: maintenance_equipment_issue
+#: model_terms:ir.ui.view,arch_db:maintenance_equipment_issue.maintenance_equipment_issue_view_kanban
+#: model_terms:ir.ui.view,arch_db:maintenance_equipment_issue.maintenance_equipment_view_kanban_inherit_issue
+msgid "days"
+msgstr "дн."

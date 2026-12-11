@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+
+    <record id="equipment_category_power_tools" model="maintenance.equipment.category">
+        <field name="name">Power Tools</field>
+    </record>
+
+    <record id="equipment_laptop_t14" model="maintenance.equipment">
+        <field name="name">Laptop ThinkPad T14</field>
+        <field name="category_id" ref="maintenance.equipment_computer"/>
+        <field name="model">T14 Gen 5</field>
+        <field name="serial_no">FA-LT-000101</field>
+        <field name="cost">1450.0</field>
+    </record>
+
+    <record id="equipment_laptop_latitude" model="maintenance.equipment">
+        <field name="name">Laptop Latitude 5440</field>
+        <field name="category_id" ref="maintenance.equipment_computer"/>
+        <field name="model">Latitude 5440</field>
+        <field name="serial_no">FA-LT-000102</field>
+        <field name="cost">1200.0</field>
+    </record>
+
+    <record id="equipment_laptop_elitebook" model="maintenance.equipment">
+        <field name="name">Laptop EliteBook 840</field>
+        <field name="category_id" ref="maintenance.equipment_computer"/>
+        <field name="model">EliteBook 840 G10</field>
+        <field name="serial_no">FA-LT-000103</field>
+        <field name="cost">1350.0</field>
+    </record>
+
+    <record id="equipment_cordless_drill" model="maintenance.equipment">
+        <field name="name">Cordless Drill</field>
+        <field name="category_id" ref="equipment_category_power_tools"/>
+        <field name="model">GSR 18V-55</field>
+        <field name="serial_no">FA-PT-000201</field>
+        <field name="cost">320.0</field>
+    </record>
+
+    <record id="equipment_angle_grinder" model="maintenance.equipment">
+        <field name="name">Angle Grinder</field>
+        <field name="category_id" ref="equipment_category_power_tools"/>
+        <field name="model">GA5030</field>
+        <field name="serial_no">FA-PT-000202</field>
+        <field name="cost">140.0</field>
+    </record>
+
+    <!-- the T14 had an earlier holder, so its history shows a hand-over -->
+    <record id="issue_laptop_t14_ronnie" model="maintenance.equipment.issue">
+        <field name="equipment_id" ref="equipment_laptop_t14"/>
+        <field name="employee_id" ref="hr.employee_al"/>
+        <field name="issue_date" eval="(DateTime.today() - relativedelta(days=60)).strftime('%Y-%m-%d')"/>
+        <field name="return_date" eval="(DateTime.today() - relativedelta(days=20)).strftime('%Y-%m-%d')"/>
+        <field name="issued_by_id" ref="base.user_admin"/>
+    </record>
+
+    <record id="issue_laptop_t14_marc" model="maintenance.equipment.issue">
+        <field name="equipment_id" ref="equipment_laptop_t14"/>
+        <field name="employee_id" ref="hr.employee_qdp"/>
+        <field name="issue_date" eval="(DateTime.today() - relativedelta(days=12)).strftime('%Y-%m-%d')"/>
+        <field name="issued_by_id" ref="base.user_admin"/>
+        <field name="note">Charger and laptop bag included.</field>
+    </record>
+
+    <record id="issue_drill_ronnie" model="maintenance.equipment.issue">
+        <field name="equipment_id" ref="equipment_cordless_drill"/>
+        <field name="employee_id" ref="hr.employee_al"/>
+        <field name="issue_date" eval="(DateTime.today() - relativedelta(days=45)).strftime('%Y-%m-%d')"/>
+        <field name="issued_by_id" ref="base.user_admin"/>
+        <field name="note">Two batteries, charger and case.</field>
+    </record>
+
+    <!-- a draft may already hold the return date; action_return keeps it -->
+    <record id="issue_laptop_latitude_jeffrey" model="maintenance.equipment.issue">
+        <field name="equipment_id" ref="equipment_laptop_latitude"/>
+        <field name="employee_id" ref="hr.employee_ngh"/>
+        <field name="issue_date" eval="(DateTime.today() - relativedelta(days=90)).strftime('%Y-%m-%d')"/>
+        <field name="return_date" eval="(DateTime.today() - relativedelta(days=30)).strftime('%Y-%m-%d')"/>
+        <field name="issued_by_id" ref="base.user_admin"/>
+    </record>
+
+    <record id="issue_grinder_jeffrey_draft" model="maintenance.equipment.issue">
+        <field name="equipment_id" ref="equipment_angle_grinder"/>
+        <field name="employee_id" ref="hr.employee_ngh"/>
+        <field name="issued_by_id" ref="base.user_admin"/>
+    </record>
+
+    <function model="maintenance.equipment.issue" name="action_issue">
+        <value eval="[ref('issue_laptop_t14_ronnie'), ref('issue_drill_ronnie'), ref('issue_laptop_latitude_jeffrey')]"/>
+    </function>
+
+    <function model="maintenance.equipment.issue" name="action_return">
+        <value eval="[ref('issue_laptop_t14_ronnie'), ref('issue_laptop_latitude_jeffrey')]"/>
+    </function>
+
+    <function model="maintenance.equipment.issue" name="action_issue">
+        <value eval="[ref('issue_laptop_t14_marc')]"/>
+    </function>
+
+</odoo>

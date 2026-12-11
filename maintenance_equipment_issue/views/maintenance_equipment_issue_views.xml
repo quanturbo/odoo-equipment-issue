@@ -1,0 +1,170 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="maintenance_equipment_issue_view_form" model="ir.ui.view">
+        <field name="name">maintenance.equipment.issue.view.form</field>
+        <field name="model">maintenance.equipment.issue</field>
+        <field name="arch" type="xml">
+            <form string="Equipment Issue">
+                <header>
+                    <button name="action_issue" type="object" string="Issue"
+                        class="btn-primary" invisible="state != 'draft'"
+                        groups="maintenance.group_equipment_manager"/>
+                    <button name="action_return" type="object" string="Return"
+                        invisible="state != 'issued'"
+                        confirm="Return this equipment to the warehouse?"
+                        groups="maintenance.group_equipment_manager"/>
+                    <button name="%(action_report_equipment_issue_act)d" type="action"
+                        string="Print Act"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,issued,returned"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="name"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="equipment_id" readonly="state != 'draft'"
+                                domain="[('employee_id', '=', False), ('department_id', '=', False)]"
+                                options="{'no_create': True}"/>
+                            <field name="category_id"/>
+                            <field name="equipment_model"/>
+                            <field name="equipment_serial_no"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                        <group>
+                            <field name="employee_id" widget="many2one_avatar_employee"
+                                readonly="state != 'draft'" options="{'no_create': True}"/>
+                            <field name="department_id" readonly="state != 'draft'"/>
+                            <field name="issue_date" readonly="state != 'draft'"/>
+                            <field name="return_date" invisible="state == 'draft'"
+                                readonly="state == 'returned'"/>
+                            <field name="days_issued" invisible="state == 'draft'"/>
+                            <field name="issued_by_id" widget="many2one_avatar_user"
+                                readonly="state != 'draft'"/>
+                        </group>
+                    </group>
+                    <field name="note" placeholder="Condition, accessories, remarks..."/>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="maintenance_equipment_issue_view_list" model="ir.ui.view">
+        <field name="name">maintenance.equipment.issue.view.list</field>
+        <field name="model">maintenance.equipment.issue</field>
+        <field name="arch" type="xml">
+            <list string="Issue History" sample="1">
+                <field name="name"/>
+                <field name="equipment_id"/>
+                <field name="category_id" optional="show"/>
+                <field name="employee_id" widget="many2one_avatar_employee"/>
+                <field name="department_id" optional="show"/>
+                <field name="issue_date"/>
+                <field name="return_date"/>
+                <field name="days_issued" invisible="state == 'draft'"/>
+                <field name="company_id" groups="base.group_multi_company" optional="hide"/>
+                <field name="state" widget="badge"
+                    decoration-info="state == 'draft'"
+                    decoration-success="state == 'issued'"
+                    decoration-muted="state == 'returned'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="maintenance_equipment_issue_view_kanban" model="ir.ui.view">
+        <field name="name">maintenance.equipment.issue.view.kanban</field>
+        <field name="model">maintenance.equipment.issue</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="employee_id" records_draggable="false"
+                group_create="false" group_edit="false" group_delete="false"
+                quick_create="false" sample="1">
+                <templates>
+                    <t t-name="card">
+                        <div class="d-flex align-items-start">
+                            <field name="equipment_id" class="fw-bold fs-5 text-truncate me-2"/>
+                            <field name="state" widget="badge" class="ms-auto"
+                                decoration-info="state == 'draft'"
+                                decoration-success="state == 'issued'"
+                                decoration-muted="state == 'returned'"/>
+                        </div>
+                        <field name="name" class="text-muted small"/>
+                        <div t-if="record.category_id.raw_value">
+                            <i class="fa fa-tag me-1" title="Category"/>
+                            <field name="category_id"/>
+                        </div>
+                        <div t-if="record.equipment_model.raw_value" class="small text-muted">
+                            <field name="equipment_model"/>
+                        </div>
+                        <div class="small mt-1">
+                            <i class="fa fa-calendar me-1" title="Issue Date"/>
+                            <span>Issued: </span><field name="issue_date"/>
+                        </div>
+                        <div t-if="record.state.raw_value === 'returned'" class="small">
+                            <i class="fa fa-undo me-1" title="Return Date"/>
+                            <span>Returned: </span><field name="return_date"/>
+                        </div>
+                        <footer>
+                            <div t-if="record.state.raw_value !== 'draft'" class="fw-bold">
+                                <field name="days_issued"/> days
+                            </div>
+                            <div class="d-flex ms-auto align-items-center">
+                                <field name="activity_ids" widget="kanban_activity"/>
+                                <field name="employee_id" widget="many2one_avatar_employee" class="ms-1"/>
+                            </div>
+                        </footer>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="maintenance_equipment_issue_view_search" model="ir.ui.view">
+        <field name="name">maintenance.equipment.issue.view.search</field>
+        <field name="model">maintenance.equipment.issue</field>
+        <field name="arch" type="xml">
+            <search string="Issue History">
+                <field name="name"/>
+                <field name="equipment_id"/>
+                <field name="employee_id"/>
+                <field name="department_id"/>
+                <field name="category_id"/>
+                <filter string="My Issues" name="my_issues" domain="[('employee_id.user_id', '=', uid)]"/>
+                <separator/>
+                <filter string="Draft" name="draft" domain="[('state', '=', 'draft')]"/>
+                <filter string="Issued" name="issued" domain="[('state', '=', 'issued')]"/>
+                <filter string="Returned" name="returned" domain="[('state', '=', 'returned')]"/>
+                <separator/>
+                <filter string="Issued over 30 days" name="issued_over_30_days"
+                    domain="[('state', '=', 'issued'), ('issue_date', '&lt;', 'today -30d')]"/>
+                <group>
+                    <filter string="Employee" name="group_employee" context="{'group_by': 'employee_id'}"/>
+                    <filter string="Department" name="group_department" context="{'group_by': 'department_id'}"/>
+                    <filter string="Equipment" name="group_equipment" context="{'group_by': 'equipment_id'}"/>
+                    <filter string="Category" name="group_category" context="{'group_by': 'category_id'}"/>
+                    <filter string="Model" name="group_model" context="{'group_by': 'equipment_model'}"/>
+                    <filter string="Status" name="group_state" context="{'group_by': 'state'}"/>
+                    <filter string="Issue Date" name="group_issue_date" context="{'group_by': 'issue_date'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_maintenance_equipment_issue" model="ir.actions.act_window">
+        <field name="name">Issue History</field>
+        <field name="res_model">maintenance.equipment.issue</field>
+        <field name="view_mode">kanban,list,form</field>
+        <field name="search_view_id" ref="maintenance_equipment_issue_view_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Issue a piece of equipment to an employee
+            </p><p>
+                Each issue records who holds the equipment and since when.
+                Use "Issue" to hand it over and "Return" to take it back to the warehouse;
+                the history keeps every past holder.
+            </p>
+        </field>
+    </record>
+
+</odoo>

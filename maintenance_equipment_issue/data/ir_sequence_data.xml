@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+
+        <record id="seq_maintenance_equipment_issue" model="ir.sequence">
+            <field name="name">Equipment Issue</field>
+            <field name="code">maintenance.equipment.issue</field>
+            <field name="prefix">ISS/%(year)s/</field>
+            <field name="padding">5</field>
+            <field name="company_id" eval="False"/>
+        </record>
+
+    </data>
+</odoo>

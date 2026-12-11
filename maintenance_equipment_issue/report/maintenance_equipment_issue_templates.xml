@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <template id="report_equipment_issue_act_document">
+        <t t-call="web.external_layout">
+            <!-- the printing user may read the issue but not the equipment or the
+                 private employee record (job title lives on hr.version) -->
+            <t t-set="equipment" t-value="o.equipment_id.sudo()"/>
+            <t t-set="employee" t-value="o.employee_id.sudo()"/>
+            <t t-set="currency" t-value="(o.company_id or res_company).currency_id"/>
+            <div class="page" style="font-size: 11pt;">
+                <div class="text-center mb-4">
+                    <h3 class="mb-1">
+                        <span class="text-uppercase">Asset Issue Act</span>
+                        <span>No.</span>
+                        <span t-field="o.name">ISS/2026/00001</span>
+                    </h3>
+                    <div>
+                        <span>dated</span>
+                        <span t-field="o.issue_date" t-options="{'widget': 'date'}">2026-01-15</span>
+                    </div>
+                </div>
+
+                <p>The company hands over the asset listed below to the employee named in this act for use in their work.</p>
+
+                <table class="table table-borderless table-sm mb-3" style="width: 100%;">
+                    <tr>
+                        <td style="width: 30%;"><strong>Handed over by:</strong></td>
+                        <td><span t-out="o.issued_by_id.sudo().name">Mitchell Admin</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Received by:</strong></td>
+                        <td><span t-out="employee.name">Marc Demo</span></td>
+                    </tr>
+                    <tr t-if="employee.job_title">
+                        <td><strong>Job Position:</strong></td>
+                        <td><span t-out="employee.job_title">Engineer</span></td>
+                    </tr>
+                    <tr t-if="o.department_id">
+                        <td><strong>Department:</strong></td>
+                        <td><span t-out="o.department_id.name">Research</span></td>
+                    </tr>
+                </table>
+
+                <table class="table table-bordered table-sm mb-3" style="width: 100%;">
+                    <thead>
+                        <tr>
+                            <th class="text-center" style="width: 6%;">No.</th>
+                            <th>Name</th>
+                            <th>Model</th>
+                            <th>Category</th>
+                            <th>Serial Number</th>
+                            <th class="text-center">Quantity</th>
+                            <th class="text-end">Cost</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="text-center">1</td>
+                            <td><span t-out="equipment.name">Laptop</span></td>
+                            <td><span t-out="equipment.model">X1</span></td>
+                            <td><span t-out="equipment.category_id.name">Laptops</span></td>
+                            <td><span t-out="equipment.serial_no">SN-001</span></td>
+                            <td class="text-center">1</td>
+                            <td class="text-end">
+                                <span t-if="equipment.cost" t-out="equipment.cost"
+                                      t-options="{'widget': 'monetary', 'display_currency': currency}">1,000.00</span>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div t-if="o.note" class="mb-3">
+                    <strong>Notes:</strong>
+                    <div t-field="o.note">Charger included.</div>
+                </div>
+
+                <p class="mb-1"><strong>Terms of use</strong></p>
+                <ol>
+                    <li>The employee accepts the asset in working condition and complete.</li>
+                    <li>The employee uses the asset only for work.</li>
+                    <li>The employee keeps the asset safe and handles it with care.</li>
+                    <li>The employee reports any damage or loss of the asset without delay.</li>
+                    <li>The employee returns the asset on request or when the employment ends.</li>
+                </ol>
+
+                <p t-if="o.state == 'returned' and o.return_date">
+                    <strong>Returned on</strong>
+                    <span t-field="o.return_date" t-options="{'widget': 'date'}">2026-02-15</span>
+                </p>
+
+                <div style="page-break-inside: avoid;">
+                    <p class="mt-3">Made in two copies, one for each party.</p>
+                    <table class="table table-borderless mt-4" style="width: 100%;">
+                        <tr>
+                            <td style="width: 50%; padding-right: 24px; vertical-align: top;">
+                                <p class="mb-2"><strong>Handed over by</strong></p>
+                                <p class="mb-4"><span t-out="o.issued_by_id.sudo().name">Mitchell Admin</span></p>
+                                <div style="border-bottom: 1px solid #000; height: 32px;"/>
+                                <div class="mb-3"><small>Signature</small></div>
+                                <div style="border-bottom: 1px solid #000; height: 32px;"/>
+                                <div><small>Date</small></div>
+                            </td>
+                            <td style="width: 50%; padding-left: 24px; vertical-align: top;">
+                                <p class="mb-2"><strong>Received by</strong></p>
+                                <p class="mb-4"><span t-out="employee.name">Marc Demo</span></p>
+                                <div style="border-bottom: 1px solid #000; height: 32px;"/>
+                                <div class="mb-3"><small>Signature</small></div>
+                                <div style="border-bottom: 1px solid #000; height: 32px;"/>
+                                <div><small>Date</small></div>
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <template id="report_equipment_issue_act">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="maintenance_equipment_issue.report_equipment_issue_act_document"/>
+            </t>
+        </t>
+    </template>
+
+</odoo>

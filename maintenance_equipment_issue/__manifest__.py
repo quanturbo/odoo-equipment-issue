@@ -1,0 +1,22 @@
+{
+    "name": "Fixed Assets Issue",
+    "version": "19.0.1.0.0",
+    "category": "Human Resources",
+    "summary": "Issue and return of equipment (fixed assets) to employees, with history and an issue act",
+    "author": "quanturbo",
+    "license": "LGPL-3",
+    "depends": ["hr_maintenance"],
+    "data": [
+        "security/maintenance_equipment_issue_security.xml",
+        "security/ir.model.access.csv",
+        "data/ir_sequence_data.xml",
+        "report/maintenance_equipment_issue_reports.xml",
+        "report/maintenance_equipment_issue_templates.xml",
+        "views/maintenance_equipment_issue_views.xml",
+        "views/maintenance_equipment_views.xml",
+        "views/maintenance_equipment_issue_menus.xml",
+    ],
+    "demo": ["demo/maintenance_equipment_issue_demo.xml"],
+    "application": True,
+    "post_init_hook": "post_init_hook",
+}
